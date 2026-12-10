@@ -47,7 +47,7 @@ jobs:
   image:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
-    uses: JorisJonkers-dev/github-workflows/.github/workflows/container-publish.yml@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+    uses: JorisJonkers-dev/github-workflows/.github/workflows/container-publish.yml@v1
     with:
       image-name: identity
       version: ${{ needs.release-please.outputs.tag_name }}
@@ -63,7 +63,7 @@ jobs:
   migration-image:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
-    uses: JorisJonkers-dev/github-workflows/.github/workflows/container-publish.yml@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+    uses: JorisJonkers-dev/github-workflows/.github/workflows/container-publish.yml@v1
     with:
       image-name: identity-migration
       version: ${{ needs.release-please.outputs.tag_name }}
