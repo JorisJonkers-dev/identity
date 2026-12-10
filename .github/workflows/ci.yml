@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   changes:
-    uses: JorisJonkers-dev/github-workflows/.github/workflows/path-buckets.yml@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+    uses: JorisJonkers-dev/github-workflows/.github/workflows/path-buckets.yml@v1
     with:
       workflows: .github/workflows/ci.yml
       require-package-proxy: true
@@ -259,7 +259,7 @@ jobs:
           cache_save: ${{ github.event_name == 'push' }}
           install_args: node pnpm task
 
-      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+      - uses: JorisJonkers-dev/github-workflows/actions/setup-package-proxy@v1
         with:
           token: ${{ secrets.PACKAGES_PROXY_TOKEN }}
 
@@ -283,14 +283,14 @@ jobs:
 
   # A quarantined test must name its issue and run out within 14 days (estate testing standards).
   quarantine:
-    uses: JorisJonkers-dev/github-workflows/.github/workflows/quarantine-check.yml@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+    uses: JorisJonkers-dev/github-workflows/.github/workflows/quarantine-check.yml@v1
 
   # Mutants that survive on the changed lines, as one pull request comment. A report: it never fails
   # the build, so Pipeline Complete does not wait on it.
   mutation:
     needs: changes
     if: ${{ github.event_name == 'pull_request' }}
-    uses: JorisJonkers-dev/github-workflows/.github/workflows/mutation-report.yml@56598a9e4b6f2f184570c56f0b324e8ec2a4cd80 # v0.52.0
+    uses: JorisJonkers-dev/github-workflows/.github/workflows/mutation-report.yml@v1
     permissions:
       contents: read
       pull-requests: write
