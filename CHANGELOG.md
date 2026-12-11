@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.4](https://github.com/JorisJonkers-dev/identity/compare/v0.4.3...v0.4.4) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update minor and patch dependencies ([#194](https://github.com/JorisJonkers-dev/identity/issues/194)) ([14b6e13](https://github.com/JorisJonkers-dev/identity/commit/14b6e13a5b1b682bfc70ced87d2d917dc17ca940))
+* **deps:** update minor and patch dependencies ([#219](https://github.com/JorisJonkers-dev/identity/issues/219)) ([a5e1ea4](https://github.com/JorisJonkers-dev/identity/commit/a5e1ea4ed8f8f181ad683fb07d0a725ff6c41b87))
+* **deps:** update module golang.org/x/crypto to v0.59.0 [security] ([#214](https://github.com/JorisJonkers-dev/identity/issues/214)) ([9c6d6ae](https://github.com/JorisJonkers-dev/identity/commit/9c6d6ae0d588c917527135de78ee6c812dbf68fa))
+
 ## [0.4.3](https://github.com/JorisJonkers-dev/identity/compare/v0.4.2...v0.4.3) (2026-11-12)
 
 
