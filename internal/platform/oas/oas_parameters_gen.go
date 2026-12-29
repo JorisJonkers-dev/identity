@@ -5,9 +5,9 @@ package oas
 import (
 	"net/http"
 	"net/url"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
 	"github.com/ogen-go/ogen/middleware"
 	"github.com/ogen-go/ogen/ogenerrors"
@@ -68,7 +68,7 @@ func decodeAddMemberParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -120,7 +120,7 @@ func decodeAddMemberParams(args [2]string, argsEscaped bool, r *http.Request) (p
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -193,7 +193,7 @@ func decodeAskUserEmailChangeParams(args [1]string, argsEscaped bool, r *http.Re
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -284,7 +284,7 @@ func decodeAssignMachineRoleParams(args [3]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -495,7 +495,7 @@ func decodeAssignRoleParams(args [3]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -706,7 +706,7 @@ func decodeAssignUserRoleParams(args [3]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -899,7 +899,7 @@ func decodeDeleteGroupParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -972,7 +972,7 @@ func decodeDeleteMachineParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1045,7 +1045,7 @@ func decodeDeleteUserParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1309,7 +1309,7 @@ func decodeListAuditEventsParams(args [0]string, argsEscaped bool, r *http.Reque
 							return err
 						}
 
-						c, err := conv.ToUUID(val)
+						c, err := conv.ToUUIDOf[uuid.UUID](val)
 						if err != nil {
 							return err
 						}
@@ -1567,7 +1567,7 @@ func decodeListUserTokensParams(args [1]string, argsEscaped bool, r *http.Reques
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1649,7 +1649,7 @@ func decodeRemoveMemberParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1701,7 +1701,7 @@ func decodeRemoveMemberParams(args [2]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1774,7 +1774,7 @@ func decodeRemoveTwoFactorMethodParams(args [1]string, argsEscaped bool, r *http
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1847,7 +1847,7 @@ func decodeRenameGroupParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1920,7 +1920,7 @@ func decodeRenameUserParams(args [1]string, argsEscaped bool, r *http.Request) (
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -1993,7 +1993,7 @@ func decodeRevokeMyConnectedAppParams(args [1]string, argsEscaped bool, r *http.
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2066,7 +2066,7 @@ func decodeRevokeMyTokenParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2148,7 +2148,7 @@ func decodeRevokeUserTokenParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2200,7 +2200,7 @@ func decodeRevokeUserTokenParams(args [2]string, argsEscaped bool, r *http.Reque
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2354,7 +2354,7 @@ func decodeRotateMachineSecretParams(args [1]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2427,7 +2427,7 @@ func decodeSetGroupTwoFactorParams(args [1]string, argsEscaped bool, r *http.Req
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2662,7 +2662,7 @@ func decodeSignOutDeviceParams(args [1]string, argsEscaped bool, r *http.Request
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2735,7 +2735,7 @@ func decodeSignOutUserParams(args [1]string, argsEscaped bool, r *http.Request) 
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -2826,7 +2826,7 @@ func decodeUnassignMachineRoleParams(args [3]string, argsEscaped bool, r *http.R
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3037,7 +3037,7 @@ func decodeUnassignRoleParams(args [3]string, argsEscaped bool, r *http.Request)
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
@@ -3248,7 +3248,7 @@ func decodeUnassignUserRoleParams(args [3]string, argsEscaped bool, r *http.Requ
 						return err
 					}
 
-					c, err := conv.ToUUID(val)
+					c, err := conv.ToUUIDOf[uuid.UUID](val)
 					if err != nil {
 						return err
 					}
