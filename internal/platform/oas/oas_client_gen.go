@@ -8,9 +8,9 @@ import (
 	"net/url"
 	"strings"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/google/uuid"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/ogenerrors"
@@ -599,7 +599,7 @@ func (c *Client) sendAddMember(ctx context.Context, params AddMemberParams) (res
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -621,7 +621,7 @@ func (c *Client) sendAddMember(ctx context.Context, params AddMemberParams) (res
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -957,7 +957,7 @@ func (c *Client) sendAskUserEmailChange(ctx context.Context, request *EmailAddre
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -1096,7 +1096,7 @@ func (c *Client) sendAssignMachineRole(ctx context.Context, params AssignMachine
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MachineId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -1275,7 +1275,7 @@ func (c *Client) sendAssignRole(ctx context.Context, params AssignRoleParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -1454,7 +1454,7 @@ func (c *Client) sendAssignUserRole(ctx context.Context, params AssignUserRolePa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3020,7 +3020,7 @@ func (c *Client) sendDeleteGroup(ctx context.Context, params DeleteGroupParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3155,7 +3155,7 @@ func (c *Client) sendDeleteMachine(ctx context.Context, params DeleteMachinePara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MachineId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -3291,7 +3291,7 @@ func (c *Client) sendDeleteUser(ctx context.Context, params DeleteUserParams) (r
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -4237,7 +4237,7 @@ func (c *Client) sendListAuditEvents(ctx context.Context, params ListAuditEvents
 		if err := q.EncodeParam(cfg, func(e uri.Encoder) error {
 			if val, ok := params.User.Get(); ok {
 				if unwrapped := uuid.UUID(val); true {
-					return e.EncodeValue(conv.UUIDToString(unwrapped))
+					return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 				}
 				return nil
 			}
@@ -4991,7 +4991,7 @@ func (c *Client) sendListUserTokens(ctx context.Context, params ListUserTokensPa
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5356,7 +5356,7 @@ func (c *Client) sendRemoveMember(ctx context.Context, params RemoveMemberParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5378,7 +5378,7 @@ func (c *Client) sendRemoveMember(ctx context.Context, params RemoveMemberParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5513,7 +5513,7 @@ func (c *Client) sendRemoveTwoFactorMethod(ctx context.Context, request *Passwor
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.FactorId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5651,7 +5651,7 @@ func (c *Client) sendRenameGroup(ctx context.Context, request *GroupDraft, param
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -5788,7 +5788,7 @@ func (c *Client) sendRenameUser(ctx context.Context, request *ProfileUpdate, par
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6174,7 +6174,7 @@ func (c *Client) sendRevokeMyConnectedApp(ctx context.Context, params RevokeMyCo
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.ConnectedAppId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6308,7 +6308,7 @@ func (c *Client) sendRevokeMyToken(ctx context.Context, params RevokeMyTokenPara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.PatId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6442,7 +6442,7 @@ func (c *Client) sendRevokeUserToken(ctx context.Context, params RevokeUserToken
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6464,7 +6464,7 @@ func (c *Client) sendRevokeUserToken(ctx context.Context, params RevokeUserToken
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.PatId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6737,7 +6737,7 @@ func (c *Client) sendRotateMachineSecret(ctx context.Context, params RotateMachi
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MachineId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -6873,7 +6873,7 @@ func (c *Client) sendSetGroupTwoFactor(ctx context.Context, request *TwoFactorRe
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7488,7 +7488,7 @@ func (c *Client) sendSignOutDevice(ctx context.Context, params SignOutDevicePara
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.DeviceId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -7736,7 +7736,7 @@ func (c *Client) sendSignOutUser(ctx context.Context, params SignOutUserParams) 
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8643,7 +8643,7 @@ func (c *Client) sendUnassignMachineRole(ctx context.Context, params UnassignMac
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.MachineId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -8821,7 +8821,7 @@ func (c *Client) sendUnassignRole(ctx context.Context, params UnassignRoleParams
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.GroupId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {
@@ -9000,7 +9000,7 @@ func (c *Client) sendUnassignUserRole(ctx context.Context, params UnassignUserRo
 		})
 		if err := func() error {
 			if unwrapped := uuid.UUID(params.UserId); true {
-				return e.EncodeValue(conv.UUIDToString(unwrapped))
+				return e.EncodeValue(conv.UUIDOfToString(unwrapped))
 			}
 			return nil
 		}(); err != nil {

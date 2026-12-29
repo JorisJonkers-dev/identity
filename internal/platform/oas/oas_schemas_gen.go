@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"net/url"
 	"time"
+	"uuid"
 
 	"github.com/go-faster/errors"
-	"github.com/google/uuid"
 )
 
 func (s *ProblemStatusCode) Error() string {
