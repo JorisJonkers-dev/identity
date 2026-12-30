@@ -4,6 +4,9 @@ packages:
 
 # Supply-chain defaults (docs/blueprints/vue-ts-spa.md §19.2): a week's release age, no exotic
 # sub-dependencies, and install scripts blocked except where allowed below.
+# Renovate adds a vulnerability fix to minimumReleaseAgeExclude, so it installs at once; by hand, add
+# `<pkg>@<version>` there and remove it once the version is 7 days old (renovate-config: Release Age
+# And Vulnerability Fixes).
 minimumReleaseAge: 10080
 blockExoticSubdeps: true
 strictDepBuilds: true
