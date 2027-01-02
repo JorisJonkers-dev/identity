@@ -2,11 +2,11 @@
 [tools]
 go = "1.27.5"
 node = "24.24.0"
-pnpm = "12.30.1"
+pnpm = "12.31.0"
 task = "3.55.0"
 golangci-lint = "2.16.0"
 actionlint = "1.7.12"
 gitleaks = "8.30.1"
-sqlc = "1.31.1"
+sqlc = "1.32.0"
 # The release binary: building from source in CI fails whenever sum.golang.org drops a stream.
-"aqua:daveshanley/vacuum" = "0.43.2"
+"aqua:daveshanley/vacuum" = "0.44.0"
